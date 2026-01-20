@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: 56 148 133;
+    --color-bg-dark: 22 24 29;
+  }
+  
+  body {
+    @apply bg-background-light dark:bg-background-dark text-gray-900 dark:text-white font-display antialiased overflow-x-hidden selection:bg-primary selection:text-white;
+  }
+}
+
+@layer utilities {
+  .organic-shape-1 {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+  }
+  .organic-shape-2 {
+      border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+  }
+  .organic-shape-3 {
+      border-radius: 50% 50% 20% 80% / 25% 80% 20% 75%;
+  }
+  
+  /* Scrollbar */
+  .scrollbar-thin::-webkit-scrollbar {
+      width: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+      background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+      @apply bg-white/10 rounded-full hover:bg-primary transition-colors;
+  }
+}
