@@ -23,10 +23,7 @@ const Dashboard: React.FC<DashboardProps> = ({ onSelectPattern }) => {
     setStreak(getStreak());
   }, []);
 
-  const handleInfoClick = (e: React.MouseEvent, pattern: BreathingPattern) => {
-    e.stopPropagation();
-    setSelectedInfoPattern(pattern);
-  };
+
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -119,8 +116,7 @@ const Dashboard: React.FC<DashboardProps> = ({ onSelectPattern }) => {
               <PatternCard
                 key={pattern.id}
                 pattern={pattern}
-                onClick={() => onSelectPattern(pattern)}
-                onInfo={(e) => handleInfoClick(e, pattern)}
+                onClick={() => setSelectedInfoPattern(pattern)}
               />
             ))}
             {/* Second Row centered if possible or just grid */}
@@ -129,8 +125,7 @@ const Dashboard: React.FC<DashboardProps> = ({ onSelectPattern }) => {
                 <PatternCard
                   key={pattern.id}
                   pattern={pattern}
-                  onClick={() => onSelectPattern(pattern)}
-                  onInfo={(e) => handleInfoClick(e, pattern)}
+                  onClick={() => setSelectedInfoPattern(pattern)}
                 />
               ))}
             </div>
